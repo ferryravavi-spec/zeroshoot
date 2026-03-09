@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>ZeroShoot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<img src="/public/logo.png" class="logo">
+
+<div>
+<h1>ZeroShoot</h1>
+<p>Foto Produk Tanpa Photoshoot</p>
+</div>
+
+</header>
+
+<div class="container">
+
+<h2>Upload Product</h2>
+
+<input type="file" id="imageUpload">
+
+<select id="style">
+<option value="studio">Studio</option>
+<option value="luxury">Luxury Catalog</option>
+<option value="lifestyle">Lifestyle</option>
+</select>
+
+<button onclick="generate()">Generate Photo</button>
+
+<div id="result"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

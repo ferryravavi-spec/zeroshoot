@@ -1,0 +1,40 @@
+export default async function handler(req,res){
+
+let style = req.body.get("style")
+
+let stylePrompt=""
+
+if(style==="studio"){
+stylePrompt="clean white studio background soft lighting"
+}
+
+if(style==="luxury"){
+stylePrompt="luxury fashion catalog lighting"
+}
+
+if(style==="lifestyle"){
+stylePrompt="lifestyle environment natural lighting"
+}
+
+let prompt = `
+professional ecommerce product photo
+
+PRODUCT IDENTITY LOCK
+do not change product shape
+do not change color
+preserve exact product identity
+
+${stylePrompt}
+`
+
+// sementara contoh output
+res.status(200).json({
+images:[
+"https://picsum.photos/400?1",
+"https://picsum.photos/400?2",
+"https://picsum.photos/400?3",
+"https://picsum.photos/400?4"
+]
+})
+
+}

@@ -1,0 +1,26 @@
+async function generate(){
+
+let file = document.getElementById("imageUpload").files[0]
+let style = document.getElementById("style").value
+
+let formData = new FormData()
+
+formData.append("image", file)
+formData.append("style", style)
+
+let res = await fetch("/api/generate",{
+method:"POST",
+body:formData
+})
+
+let data = await res.json()
+
+let html=""
+
+data.images.forEach(img=>{
+html += `<img src="${img}">`
+})
+
+document.getElementById("result").innerHTML = html
+
+}
